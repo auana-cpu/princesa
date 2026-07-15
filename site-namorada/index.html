@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juro Solenemente Não Fazer Nada de Bom</title>
+    <!-- Importando fontes mágicas do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a0f2e 0%, #0a0514 100%);
+            color: #1a0f00;
+            font-family: 'EB Garamond', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Efeito de partículas/estrelas mágicas no fundo */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            opacity: 0.4;
+            animation: magicGlow 10s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes magicGlow {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        /* Tela Inicial: O feitiço de abertura */
+        .tela-inicial {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .botao-magico {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            border: 2px solid #fff;
+            color: #1a0500;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .botao-magico:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.9);
+            color: #fff;
+        }
+
+        /* Container do Pergaminho */
+        .pergaminho {
+            background-color: #f4eccf;
+            background-image: radial-gradient(#fbf9f0 20%, transparent 80%);
+            border: 1px solid #dcd1a6;
+            border-radius: 4px;
+            box-shadow: 
+                0 0 0 8px #f4eccf, 
+                0 0 0 10px #d4af37, 
+                0 20px 40px rgba(0,0,0,0.8);
+            max-width: 650px;
+            width: 100%;
+            padding: 50px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0.8) rotate(-3deg);
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        /* Quando o feitiço é ativado */
+        .pergaminho.revelado {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            pointer-events: auto;
+        }
+
+        /* Detalhes visuais do pergaminho antigo */
+        .pergaminho::before {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; left: 0; right: 0;
+            border: 2px dashed rgba(139, 90, 43, 0.2);
+            margin: 15px;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #5c0606; /* Vermelho Grifinória Escuro */
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            font-size: 1.35rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #2b1d0c;
+        }
+
+        .destaque {
+            font-weight: bold;
+            color: #8c6d11;
+        }
+
+        .assinatura {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3rem;
+            text-align: right;
+            margin-top: 40px;
+            color: #5c0606;
+            line-height: 1;
+        }
+
+        /* Sessão do reprodutor musical */
+        .area-musica {
+            margin-top: 40px;
+            border-top: 1px solid rgba(139, 90, 43, 0.2);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .area-musica p {
+            font-size: 1rem;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        audio {
+            filter: sepia(60%) contrast(120%) saturate(80%);
+            width: 80%;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA INICIAL: O feitiço para abrir -->
+    <div class="tela-inicial" id="telaInicial">
+        <button class="botao-magico" onclick="revelarCarta()">✨ Alohomora!</button>
+    </div>
+
+    <!-- O PERGAMINHO DA DECLARAÇÃO -->
+    <div class="pergaminho" id="cartaMagica">
+        <h1>Carta de Hogwarts</h1>
+        
+        <p>
+            Nem mesmo a <span class="destaque">Amortentia</span> — a poção do amor mais poderosa do mundo — seria capaz de replicar o feitiço que você lançou sobre mim. Se eu olhasse para o <span class="destaque">Espelho de Ojesed</span> hoje, não veria ouro, glória ou as relíquias da morte; veria apenas o seu sorriso refletido exatamente ao lado do meu.
+        </p>
+        
+        <p>
+            Você é o meu feitiço <span class="destaque">Lumos</span> nos dias mais nublados e o meu <span class="destaque">Patrono</span> contra qualquer tempestade ou escuridão. Estar com você traz a mesma alegria de ganhar a Taça das Casas ou de tomar uma Cerveja Amanteigada bem quente em um dia de inverno em Hogsmeade. 
+        </p>
+        
+        <p>
+            Meu coração foi capturado por você mais rápido do que um apanhador agarra o <span class="destaque">Pomo de Ouro</span> numa final de Quadribol.
+        </p>
+        
+        <p style="text-align: center; font-style: italic; margin-top: 30px;">
+            "Depois de todo esse tempo?" <br>
+            <span class="destaque" style="font-size: 1.6rem; font-style: normal;">— Sempre.</span>
+        </p>
+
+        <div class="assinatura">
+            Com todo o meu amor, <br>
+            [Seu Girassol]
+        </div>
+
+        <!-- REPRODUTOR MUSICAL -->
+<div class="area-musica">
+
+    <p>🎵 Trilha sonora da nossa própria magia:</p>
+
+    <audio id="musicaTema" loop preload="auto">
+        <source src="sua-musica-aqui.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <!-- Botão que aparece apenas se o navegador bloquear a música -->
+    <button id="botaoMusica" class="botao-magico" style="display:none; margin-top:20px;">
+        ▶️ Iniciar Música
+    </button>
+
+</div>
+
+    <!-- Script para dar vida à interação -->
+    <script>
+       function revelarCarta() {
+
+    const tela = document.getElementById('telaInicial');
+
+    tela.style.opacity = '0';
+    tela.style.transform = 'scale(0.5)';
+
+    setTimeout(() => {
+
+        tela.style.display = 'none';
+
+        const carta = document.getElementById('cartaMagica');
+
+        carta.classList.add('revelado');
+
+        const musica = document.getElementById('musicaTema');
+
+        musica.volume = 0.5;
+
+        musica.play()
+        .then(() => {
+
+            console.log("Música iniciada.");
+
+        })
+        .catch(() => {
+
+            console.log("Autoplay bloqueado.");
+
+            document.getElementById("botaoMusica").style.display = "inline-block";
+
+        });
+
+    }, 800);
+
+}
+
+document.getElementById("botaoMusica").addEventListener("click", function(){
+
+    const musica = document.getElementById("musicaTema");
+
+    musica.play();
+
+    this.style.display = "none";
+
+});
+    </script>
+</body>
+</html>
